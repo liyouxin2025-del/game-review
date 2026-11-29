@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>挂机矿工</title>
+<style>
+  body { margin: 0; background: #1c1a17; color: #f1e7d0; font-family: "Microsoft YaHei", sans-serif; }
+  .wrap { width: 900px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 26px; }
+  #gold { font-size: 40px; margin: 12px 0; color: #ffd166; }
+  #rate { font-size: 14px; color: #b9ad92; margin-bottom: 20px; }
+  .row { display: flex; gap: 16px; }
+  .panel { width: 430px; background: #2a2620; border-radius: 8px; padding: 16px; }
+  button { font-size: 16px; padding: 12px 16px; margin: 6px 0; width: 100%; border: 0; border-radius: 6px; background: #8d6e3f; color: #fff; cursor: pointer; }
+  button:disabled { background: #4a4336; color: #8a8170; cursor: default; }
+  #mine { background: #c98a2b; font-size: 22px; padding: 28px; }
+  .hint { font-size: 12px; color: #8a8170; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>挂机矿工</h1>
+  <div id="gold">0</div>
+  <div id="rate"></div>
+  <div class="row">
+    <div class="panel">
+      <button id="mine">挖矿</button>
+      <div class="hint">进度每 5 秒自动保存</div>
+    </div>
+    <div class="panel">
+      <button id="pick"></button>
+      <button id="worker"></button>
+      <button id="drill"></button>
+    </div>
+  </div>
+</div>
+<script>
+const s = {
+  gold: 0,
+  clickPower: 1,
+  workers: 0,
+  drillLevel: 0,
+  pickCost: 15,
+  workerCost: 30,
+  drillCost: 50,
+};
+
+function perSecond() {
+  return s.workers * Math.pow(2, s.drillLevel);
+}
+
+function loadGame() {
+  const raw = localStorage.getItem('minerSave');
+  if (!raw) return;
+  try { Object.assign(s, JSON.parse(raw)); } catch (e) {}
+}
+
+function saveGame() {
+  localStorage.setItem('miner_save', JSON.stringify(s));
+}
+
+const $ = (id) => document.getElementById(id);
+
+function render() {
+  $('gold').textContent = s.gold + ' 金币';
+  $('rate').textContent = '每次点击 ' + s.clickPower + '，每秒 ' + perSecond();
+  $('pick').textContent = '升级镐子（点击 +1）  花费 ' + s.pickCost;
+  $('worker').textContent = '雇佣矿工（每秒 +1）  花费 ' + s.workerCost;
+  $('drill').textContent = '升极钻头（全体矿工产量 ×2）  花费 ' + s.drillCost;
+  $('pick').disabled = s.gold < s.pickCost;
+  $('worker').disabled = s.gold < s.workerCost;
+  $('drill').disabled = s.gold < s.drillCost;
+}
+
+$('mine').onclick = () => { s.gold += s.clickPower; render(); };
+
+$('pick').onclick = () => {
+  if (s.gold < s.pickCost) return;
+  s.gold -= s.pickCost;
+  s.clickPower += 1;
+  s.pickCost = Math.ceil(s.pickCost * 1.5);
+  render();
+};
+
+$('worker').onclick = () => {
+  if (s.gold < s.workerCost) return;
+  s.gold -= s.workerCost;
+  s.workers += 1;
+  s.workerCost = Math.ceil(s.workerCost * 1.15);
+  render();
+};
+
+$('drill').onclick = () => {
+  if (s.gold < s.drillCost) return;
+  s.gold -= s.drillCost;
+  s.drillLevel += 1;
+  render();
+};
+
+setInterval(() => { s.gold += perSecond(); render(); }, 1000);
+setInterval(saveGame, 5000);
+
+loadGame();
+render();
+</script>
+</body>
+</html>

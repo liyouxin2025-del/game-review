@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: prototype-box-puzzle
+expected_outcome: |
+  一份针对原型阶段的审核，判断核心玩法是否成立，指出第 3 关无解和缺少撤销重置，不把占位美术和缺音效当成问题。
+context:
+  scaffold_script: place-files.sh

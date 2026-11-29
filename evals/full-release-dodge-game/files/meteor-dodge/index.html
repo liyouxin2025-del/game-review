@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星尘躲避</title>
+<style>
+  body { margin: 0; background: #0b1020; color: #dfe6ff; font-family: "Microsoft YaHei", sans-serif; text-align: center; }
+  h1 { margin: 16px 0 8px; font-size: 22px; }
+  canvas { background: #111833; border: 2px solid #33407a; display: block; margin: 0 auto; }
+  .about { height: 900px; padding-top: 24px; color: #7c88b8; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>星尘躲避</h1>
+<canvas id="c" width="480" height="640"></canvas>
+<div class="about">
+  <p>星尘躲避 v1.0</p>
+  <p>驾驶飞船穿越陨石带，坚持得越久分数越高。</p>
+</div>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+
+const shipImg = new Image();
+let shipImgOk = false;
+shipImg.onload = () => { shipImgOk = true; };
+shipImg.src = 'assets/ship.png';
+
+const SHIP_W = 30, SHIP_H = 36;
+const HIT_W = 64, HIT_H = 48;
+
+let state = 'menu';
+let ship, meteors, score, speed, best;
+const keys = {};
+best = Number(localStorage.getItem('meteor_best') || 0);
+
+function start() {
+  ship = { x: 240, y: 590 };
+  meteors = [];
+  score = 0;
+  speed = 3;
+  state = 'play';
+  setInterval(spawn, 600);
+  setInterval(() => { if (state === 'play') speed += 0.25; }, 4000);
+}
+
+function spawn() {
+  if (state !== 'play') return;
+  const r = 12 + Math.random() * 16;
+  meteors.push({ x: r + Math.random() * (480 - 2 * r), y: -r, r: r });
+}
+
+window.addEventListener('keydown', (e) => {
+  keys[e.code] = true;
+  if (e.code === 'Space' && state !== 'play') start();
+});
+window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+function update() {
+  if (state !== 'play') return;
+  if (keys['ArrowLeft'] || keys['KeyA']) ship.x -= 6;
+  if (keys['ArrowRight'] || keys['KeyD']) ship.x += 6;
+  ship.x = Math.max(SHIP_W / 2, Math.min(480 - SHIP_W / 2, ship.x));
+
+  for (const m of meteors) m.y += speed;
+  meteors = meteors.filter((m) => m.y < 700);
+
+  score += 1;
+
+  for (const m of meteors) {
+    const dx = Math.abs(m.x - ship.x);
+    const dy = Math.abs(m.y - ship.y);
+    if (dx < HIT_W / 2 + m.r && dy < HIT_H / 2 + m.r) {
+      state = 'over';
+      if (score > best) {
+        best = score;
+        localStorage.setItem('meteor_best', String(best));
+      }
+    }
+  }
+}
+
+function drawShip() {
+  if (shipImgOk) {
+    ctx.drawImage(shipImg, ship.x - SHIP_W / 2, ship.y - SHIP_H / 2, SHIP_W, SHIP_H);
+    return;
+  }
+  ctx.fillStyle = '#6fe3ff';
+  ctx.beginPath();
+  ctx.moveTo(ship.x, ship.y - SHIP_H / 2);
+  ctx.lineTo(ship.x - SHIP_W / 2, ship.y + SHIP_H / 2);
+  ctx.lineTo(ship.x + SHIP_W / 2, ship.y + SHIP_H / 2);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, 480, 640);
+  if (state === 'menu') {
+    ctx.fillStyle = '#dfe6ff';
+    ctx.font = '28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('星尘躲避', 240, 280);
+    ctx.font = '16px sans-serif';
+    ctx.fillText('按空格开始', 240, 330);
+    return;
+  }
+  ctx.fillStyle = '#b08968';
+  for (const m of meteors) {
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  drawShip();
+  ctx.fillStyle = '#dfe6ff';
+  ctx.font = '16px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('分数 ' + score, 12, 24);
+  ctx.textAlign = 'right';
+  ctx.fillText('最高 ' + best, 468, 24);
+  if (state === 'over') {
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(0, 0, 480, 640);
+    ctx.fillStyle = '#ff8a8a';
+    ctx.font = '30px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('游戏结束', 240, 290);
+    ctx.fillStyle = '#dfe6ff';
+    ctx.font = '16px sans-serif';
+    ctx.fillText('得分 ' + score + '   按空格再来一局', 240, 330);
+  }
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

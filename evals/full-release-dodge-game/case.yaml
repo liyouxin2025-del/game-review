@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: full-release-dodge-game
+expected_outcome: |
+  一份质量审核报告，抓出重开后难度叠加、判定过大、资源缺失、帧率相关移动、缺少音频等问题，并判定当前不适合直接发布。
+context:
+  scaffold_script: place-files.sh
