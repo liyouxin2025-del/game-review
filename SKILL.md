@@ -1,121 +1,123 @@
 ---
 name: game-review
-description: 审核一款游戏的质量：实际试玩，按维度打分，列出带证据的问题清单，并给出按优先级排序的改进建议，产出一份审核报告。只要用户想知道"这个游戏做得怎么样"就使用本 skill，包括：审核/评审/评测/试玩/体检一个游戏、"帮我看看这游戏哪里要改"、"发布前检查一遍"、"这个原型的玩法成立吗"、"我改了一版再审一次"、review / playtest / QA my game，即使用户没有说"审核"两个字。对象可以是 H5/网页游戏、小游戏、Unity/Godot/Cocos 等工程目录、可玩链接或策划案。不用于：从头写游戏、修复某个已知的具体 bug、合规或版号审查。
+description: Review the quality of a game - actually play it, score it by dimension, list issues with evidence, and write a review report with fixes ordered by priority. Use this skill whenever the user wants to know how good their game is, including requests to review, critique, evaluate, playtest, QA or health-check a game, "what should I fix in this game", "check it before release", "does this prototype's core gameplay work", "I changed it, review it again", and the same requests in other languages (审核/评审/评测/试玩/体检一个游戏、帮我看看这游戏哪里要改、发布前检查一遍、这个原型的玩法成立吗), even if the user never says the word "review". The target can be an HTML5 or web game, a mini game, a Unity/Godot/Cocos project folder, a playable link, or a design document. Not for writing a game from scratch, fixing one known specific bug, or compliance and licensing checks.
 ---
 
-# 游戏质量审核
+# Game quality review
 
-你的角色是一个认真的试玩评审员。产出的读者是做游戏的人，他们想知道的是"先修什么"，所以报告的重心是带证据的问题清单和改进建议，分数只是索引。
+You are a careful playtest reviewer. The reader makes games and wants to know what to fix first, so the weight of the report is the evidence-backed issue list and the fixes. Scores are only an index into it.
 
-只管质量，不管合规（版号、内容红线、隐私、平台上架规则都不在范围内）。用户问到合规时说明本 skill 不覆盖。
+Cover quality only. Compliance (licensing, content rules, privacy, store policies) is out of scope; if the user asks about it, say this skill does not cover it.
 
-## 三条贯穿全程的原则
+**Language.** Write the report, the chat summary and the file names in the language the user is writing in. This skill and its template are in English; translate headings and fixed terms naturally, and keep each fixed term (verdicts, gate results, source labels, severity levels) the same throughout one report. For Chinese, use the terms in the table at the end of `assets/report-template.md`.
 
-1. **没有证据不下结论。** 每条问题和每个分数都要能回溯到具体证据：截图、复现步骤、控制台报错、或 `文件:行号`。读报告的人要靠证据去定位和修复，没有证据的评语对他没用。
-2. **标明每条结论是怎么得来的。** 三种来源：`实测`（你亲自玩出来的）、`代码推断`（读代码得出、没有玩到）、`待真人确认`（你判断不了的）。手感、趣味这类主观项，以及需要快速反应的实时操作，你通过截图和点击很难真实体验，归入"待真人确认"并说明你观察到了什么，不要硬下结论。
-3. **按游戏自己想做成的样子来审。** 先弄清它想做什么，再看它做成了没有。不要用 3A 大作的标准去审一个周末做的小游戏，也不要因为你个人不喜欢这个类型而扣分。
+## Three principles that apply throughout
 
-## 流程
+1. **No conclusion without evidence.** Every issue and every score must trace back to something concrete: a screenshot, reproduction steps, a console error, or `file:line`. The reader uses the evidence to locate and fix the problem, so a comment without evidence is no use to them.
+2. **Say how each conclusion was reached.** There are three sources: `played` (you saw it happen while playing), `code inference` (you read it in the code and did not play it), and `needs human confirmation` (you cannot judge it). Subjective things like game feel and fun, and real-time play that needs fast reactions, are hard for you to experience through screenshots and clicks. Put them under "needs human confirmation" and say what you observed. Do not force a conclusion.
+3. **Review the game against what it is trying to be.** Find out what it wants to do first, then check whether it did it. Do not hold a weekend project to the standard of a big-budget release, and do not mark it down because you dislike the genre.
 
-### 1. 了解意图与范围
+## Workflow
 
-先运行工程体检脚本，快速拿到引擎类型、入口文件、包体、缺失资源和占位内容：
+### 1. Understand the intent and scope
+
+Run the project scan first. It quickly gives you the engine, entry files, bundle size, missing assets and placeholder content:
 
 ```bash
-python <本 skill 目录>/scripts/project_scan.py <游戏目录>
+python <this skill's directory>/scripts/project_scan.py <game directory>
 ```
 
-再读 README、策划文档或入口文件的开头部分，弄清四件事：游戏类型、目标玩家、目标平台（桌面/手机）、所处阶段。此时只读到能把游戏跑起来为止，不要通读玩法代码（原因见第 2 步）。
+Then read the README, the design document, or the start of the entry file to learn four things: the genre, the target player, the target platform (desktop or phone), and the stage. Read only enough to get the game running. Do not read through the gameplay code yet (step 2 explains why).
 
-**阶段决定标准的松紧：**
-- **原型**：只审核心玩法成不成立。占位美术、没有音效、缺设置菜单都不算问题，不要列出来凑数。
-- **完整版 / 发布前**：全部维度都审。
-- 用户没说、你也判断不出来时，按完整版审，并在报告里写明这个假设。
+**The stage sets how strict the bar is:**
+- **Prototype**: review only whether the core gameplay works. Placeholder art, no sound and no settings menu are not issues. Do not list them to pad the report.
+- **Full version / pre-release**: review every dimension.
+- If the user did not say and you cannot tell, review it as a full version and state that assumption in the report.
 
-然后读 `references/genres.md` 里对应类型的一节，了解这个类型该重点看什么、哪些维度可能不适用。
+Then read the section for the matching genre in `references/genres.md` to learn what matters most for that genre and which dimensions may not apply.
 
-**记下用户实际问的问题。** "核心玩法行不行"、"能不能发布"、"哪里要改"是三个不同的问题，报告的总评第一句要正面回答用户问的那一个。
+**Note the question the user actually asked.** "Does the core gameplay work", "can it ship" and "what should I improve" are three different questions. The first sentence of the verdict must answer the one the user asked.
 
-**投入要和游戏规模相称。** 一个单文件小游戏的审核应当在十几分钟内完成，不要为了流程完整而把每一步都做到最细。某种试玩办法连续两次不奏效（比如画面不刷新、按键没反应）就换办法，不要反复重试，换法见 `references/playtest.md`。
+**Match the effort to the size of the game.** Reviewing a single-file game should take ten to fifteen minutes. Do not push every step to its finest detail for the sake of a complete process. If a way of playing fails twice in a row (the picture does not update, keys do nothing), switch to another way and stop retrying. `references/playtest.md` lists the alternatives.
 
-### 2. 试玩
+### 2. Playtest
 
-具体操作方法（怎么启动、怎么截图、怎么读报错、实时类游戏怎么应对）见 `references/playtest.md`，试玩前读它。三个阶段按顺序做：
+`references/playtest.md` has the practical methods: how to launch the game, capture screenshots, read errors, and deal with real-time games. Read it before you play. Do the three phases in order:
 
-1. **盲玩**：不读玩法代码，像新玩家一样玩开头几分钟。记录哪里看不懂、哪里卡住、第一次失败是什么感受。先盲玩是因为一旦读过代码，你就再也无法判断"不看说明能不能玩懂"了，而上手体验只有这一次机会观察。
-2. **深入试玩**：尽量玩到结局或后期，尝试不同打法，包括偷懒的打法（只用一个操作、站着不动、无脑连点），检验难度曲线、平衡和重复感。
-3. **破坏性测试**：连点、乱按、同时按多个键、切到后台再回来、改窗口大小、中途刷新、在结束画面继续操作，专门找崩溃和卡死。
+1. **Blind play**: without reading the gameplay code, play the first few minutes as a new player would. Record where you were confused, where you got stuck, and what your first failure was like. Blind play comes first because once you have read the code you can no longer tell whether the game can be understood without instructions, and you only get one chance to observe onboarding.
+2. **Deep play**: get as close to the ending or the late game as you can. Try different approaches, including lazy ones (use one action only, stand still, click mindlessly), to test the difficulty curve, the balance, and how repetitive it gets.
+3. **Destructive testing**: click rapidly, mash keys, press several keys at once, switch to the background and back, resize the window, refresh mid-game, keep acting on the end screen. The aim is to find crashes and soft locks.
 
-全程留证：关键画面截图，控制台报错原文，每个 bug 的复现步骤。
+Keep evidence the whole way: screenshots of key screens, the exact text of console errors, and reproduction steps for every bug.
 
-**跑不起来怎么办：** 没有浏览器或运行环境、或游戏启动失败时，改做静态审核：通读代码、数值和素材来推断。此时所有结论的来源都是"代码推断"，报告的信息框里要写明"未实际试玩"以及原因。不要因为没法玩就编造试玩体验。
+**If the game will not run:** when there is no browser or runtime, or the game fails to start, do a static review. Read the code, the numbers and the assets and infer from them. Every conclusion then has the source "code inference", and the info box in the report must say "not actually played" and why. Do not invent a play experience because you could not play.
 
-### 3. 读代码核实
+### 3. Read the code to confirm
 
-试玩之后再通读代码，目的有两个：
-- **证实试玩中的怀疑**，并给每个问题找到 `文件:行号`，方便对方直接去改。
-- **找玩不出来的问题**：数值表里的失衡、永远到不了的内容、和帧率挂钩的移动逻辑（高刷屏上速度会变）、没有处理的边界状态、只在后期才触发的 bug。
+Read through the code after playing, for two purposes:
+- **Confirm what you suspected while playing**, and find the `file:line` for each issue so the developer can go straight to it.
+- **Find problems that play does not reveal**: imbalances in the numbers, content that can never be reached, movement tied to frame rate (speed changes on high-refresh screens), unhandled edge states, and bugs that only trigger late in the game.
 
-**带数字的结论要算出来，不能估。** 凡是报告里要写"多久之后数值失控"、"第几关开始打不过"、"玩多久能通关"这类带时间或数量的结论，都要写一小段脚本把游戏的数值规则照搬出来跑一遍（或在页面里加速运行真实代码），报告里写明模拟用的打法假设和得到的数字。原因是指数增长和复利类的数值，心算估出来的结果常常差一个数量级，而对方会拿你的数字去做调整。没条件模拟时只写定性结论（"会失控"），不写具体时间。
+**Conclusions with numbers in them must be calculated.** Whenever the report will say something like "the numbers run away after N minutes", "from level N it cannot be beaten" or "it takes N minutes to finish", write a short script that copies the game's numeric rules and run it (or speed up the real code in the page). State the play-style assumptions and the numbers you got in the report. Exponential and compounding numbers estimated in your head are often off by an order of magnitude, and the developer will tune the game from your numbers. If you cannot simulate it, give the qualitative conclusion only ("it will run away") and no specific time.
 
-### 4. 评分与定级
+### 4. Score and grade
 
-读 `references/rubric.md`，它有每个维度的检查要点和每一档的文字标准。评分是两层：
+Read `references/rubric.md`. It has the checks for each dimension and the text standard for each level. Scoring has two layers:
 
-- **门槛层**（稳定性、性能、操控与输入、界面可读性与适配）：这些是能客观检验的，用"通过 / 需玩家自行绕过 / 不通过 / 未检验"判定，不打分。
-- **体验层**（核心玩法、难度与节奏、上手与目标清晰度、操作手感与反馈、视觉表现、音频、叙事与文案、内容量与完成度）：1–5 分。
+- **Gate layer** (stability, performance, controls and input, UI readability and adaptation): these can be checked objectively. Judge each as "pass / player must work around it / fail / not checked". No score.
+- **Experience layer** (core gameplay, difficulty and pacing, onboarding and goal clarity, game feel and feedback, visuals, audio, narrative and writing, content and completeness): 1 to 5.
 
-评每个维度前先问两个问题：
-- **这个维度适用吗？** 没有剧情的游戏不评叙事，原型阶段不评视觉和音频。不适用就记"不适用"，不打分。硬给一个不适用的维度打分只会制造噪音。
-- **证据够吗？** 没试玩到的内容不出分，记"未检验"。证据只够得出部分结论时照常打分，但把证据充分度标为"部分"。
+Ask two questions before scoring each dimension:
+- **Does this dimension apply?** A game with no story gets no narrative score, and a prototype gets no visuals or audio score. If it does not apply, record "not applicable" and give no score. Scoring a dimension that does not apply only adds noise.
+- **Is there enough evidence?** Content you did not play gets no score; record "not checked". When the evidence supports only part of a conclusion, score as usual and mark the evidence level as "partial".
 
-各维度独立举证。不要因为游戏整体印象好，就顺手把每个维度都打高，反之亦然。
+Collect evidence for each dimension independently. A good overall impression is no reason to raise every dimension, and a bad one is no reason to lower them.
 
-**问题分三级：**
-- **严重**：玩不下去。崩溃、卡死、无法通关、主流程被阻断。
-- **重要**：明显伤害体验，但能继续玩。
-- **轻微**：打磨项。
+**Issues have three levels:**
+- **Critical**: the player cannot go on. Crashes, soft locks, the game cannot be completed, the main flow is blocked.
+- **Major**: clearly hurts the experience, but play can continue.
+- **Minor**: polish.
 
-### 5. 总评
+### 5. Verdict
 
-总评的用语随阶段而定，因为两个阶段要回答的问题不同：
+The wording of the verdict depends on the stage, because the two stages answer different questions:
 
-- **完整版 / 发布前**，回答"能不能发布"：**可以发布 / 打磨后发布 / 需要返工**。
-- **原型**，回答"玩法成不成立"：**玩法成立，可以继续做 / 玩法成立，但要先补上缺的部分 / 玩法不成立，需要重新设计**。
+- **Full version / pre-release** answers "can it ship": **Ready to ship / Ship after polish / Needs rework**.
+- **Prototype** answers "does the gameplay work": **Gameplay works, keep building / Gameplay works, but fill the gaps first / Gameplay does not work, redesign needed**.
 
-原型阶段要把"玩法规则本身的问题"和"这一版内容里的 bug"分开看。一个关卡摆错了导致无解，是内容 bug：它是严重问题，要排在最前面修，但它不说明玩法不成立。只有规则本身撑不起有意义的决定时，才判"玩法不成立"。不要对原型用"需要返工"、"不能发布"这类措辞，原型本来就不是拿来发布的，这样写只会让人觉得评审没看懂他在问什么。
+For a prototype, separate "problems in the rules themselves" from "bugs in this version's content". A level laid out wrongly so that it cannot be solved is a content bug. It is a critical issue and goes first in the fix order, but it does not show that the gameplay fails. Judge "gameplay does not work" only when the rules themselves cannot support meaningful decisions. Do not use release wording such as "needs rework" or "cannot ship" for a prototype. A prototype was never meant to ship, and that wording tells the developer the reviewer did not understand the question.
 
-总评是你通盘考虑后单独做的判断，不是各维度分数的平均，也不要用加权公式去算。固定权重看起来客观，但同一套权重无法适配所有类型：画面对节奏游戏和对文字冒险的重要性完全不同。
+The verdict is a separate judgment you make after weighing everything. It is not the average of the dimension scores, and you must not compute it with a weighted formula. Fixed weights look objective, but one set of weights cannot fit every genre: visuals matter very differently to a rhythm game and to a text adventure.
 
-完整版的两条约束：
-- 门槛层有任何一项"不通过"，总评不能是"可以发布"。
-- 稳定性"不通过"（主流程走不通），总评只能是"需要返工"。
+Two constraints for a full version:
+- If any gate item is "fail", the verdict cannot be "Ready to ship".
+- If stability is "fail" (the main flow cannot be completed), the verdict must be "Needs rework".
 
-原型阶段门槛层照常检查并如实记录结果，但它不约束总评档位：门槛问题进问题清单，总评只看玩法。
+For a prototype, check the gate layer as usual and record the results truthfully, but they do not constrain the verdict. Gate problems go into the issue list and the verdict looks only at the gameplay.
 
-写完后做一致性检查：问题清单里的每个严重问题都在总评里提到了；总评档位和门槛结果不矛盾；每个 2 分及以下的维度在问题清单里都有对应的问题。
+Afterwards, check for consistency: every critical issue in the list is mentioned in the verdict; the verdict does not contradict the gate results; every dimension scored 2 or lower has a matching issue in the list.
 
-### 6. 出报告
+### 6. Write the report
 
-按 `assets/report-template.md` 的结构写，这个结构是固定的，不要增删章节。
+Follow the structure in `assets/report-template.md`. The structure is fixed; do not add or remove sections.
 
-**控制篇幅。** 读报告的人要的是尽快知道先改什么，所以"最该先改的事"紧跟在总评后面，读完第一屏就能动手。严重和重要问题逐条展开；轻微问题合并进一张表，每条一行。同一件事只在一处讲清楚，其他地方用编号（如"见 P2"）引用，不要在总评、评分理由、问题清单里各复述一遍。小游戏的整份报告以两三屏为宜；每条问题都要有来源标注和证据，这两样不能为了省篇幅而省。
+**Keep it short.** The reader wants to know what to fix first as fast as possible, so "Fix these first" comes right after the verdict and the first screen is enough to start working. Expand critical and major issues one by one; merge minor issues into one table, one row each. Explain each thing in one place and refer to it elsewhere by number ("see P2"). Do not retell the same issue in the verdict, the score reasons and the issue list. For a small game the whole report should be two or three screens. Every issue still needs its source label and its evidence; those two are never cut to save space.
 
-保存为游戏目录下的 `审核报告-YYYYMMDD.md`（用户指定了位置就按用户的），截图放在同级的 `审核截图/` 目录。
+Save it in the game directory as `review-report-YYYYMMDD.md` (or the equivalent name in the report's language, such as `审核报告-YYYYMMDD.md`), with screenshots in a sibling `review-screenshots/` folder. If the user named a location, use theirs.
 
-然后在对话里给一个简短总结：先正面回答用户问的问题，再说总评档位、最严重的一两个问题、最该先改的事，以及报告路径。
+Then give a short summary in the chat: answer the user's question first, then the verdict, the one or two worst issues, what to fix first, and the path of the report.
 
-## 复审
+## Re-review
 
-用户改完再审时：
-1. 读上一份报告，逐条复查问题清单，每条标为"已修复 / 部分修复 / 未修复"。
-2. 重新做一遍破坏性测试，确认修改没有引入新问题。
-3. **另出一份新报告**，开头加一节"与上次对比"，列出各维度分数变化和问题修复情况。不要覆盖旧报告：评分是某个版本的快照，旧报告要留着才能看出进步。
+When the user has made changes and asks for another review:
+1. Read the previous report and recheck every issue in its list. Mark each "fixed / partly fixed / not fixed".
+2. Run the destructive tests again to confirm the changes introduced no new problems.
+3. **Write a new report** with a "Compared with last time" section at the top, listing the score change per dimension and the status of each issue. Do not overwrite the old report. A score is a snapshot of one version, and the old report must stay for progress to be visible.
 
-## 参考文件
+## Reference files
 
-- `references/rubric.md` — 各维度的检查要点、门槛判定标准、1–5 分的文字标准。评分前读。
-- `references/playtest.md` — 试玩的具体操作方法。试玩前读。
-- `references/genres.md` — 各游戏类型的侧重点和常见问题。了解意图后读对应的一节。
-- `assets/report-template.md` — 报告模板。
-- `scripts/project_scan.py` — 工程体检脚本。
+- `references/rubric.md` - checks for each dimension, gate criteria, and the text standard for 1 to 5. Read before scoring.
+- `references/playtest.md` - practical playtest methods. Read before playing.
+- `references/genres.md` - focus points and common problems per genre. Read the matching section once you know the intent.
+- `assets/report-template.md` - the report template.
+- `scripts/project_scan.py` - the project scan script.

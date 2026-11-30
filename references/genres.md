@@ -1,69 +1,69 @@
-# 各类型的侧重点
+# Focus points by genre
 
-找到最接近的类型读那一节。混合类型就读相关的几节。这里列的是该类型最容易出问题、也最决定成败的地方，不是完整清单，完整的检查要点在 `rubric.md`。
+Find the closest genre and read that section. For a hybrid, read each section that applies. These are the places where each genre most often goes wrong and that decide whether it succeeds. They are not a full checklist; the full checks are in `rubric.md`.
 
-## 动作 / 平台跳跃 / 跑酷 / 躲避
-- **最重要**：操作手感与反馈、难度与节奏。
-- 判定要公平：读代码比较碰撞盒和画出来的图形，碰撞盒比图形大会让玩家觉得"明明没碰到"。
-- 跳跃类看有没有容错（离开平台边缘后短时间内仍可起跳、提前按跳的输入缓冲）。没有不算错，但有的话手感会明显更好，值得作为建议提出。
-- 移动是否按时间计算。每帧固定位移的写法在高刷新率屏幕上会变快。
-- 无尽类看难度增长有没有封顶：速度无限增长最终会不可玩，过早封顶则后期无聊。
-- 这类游戏你最难实时游玩，多用脚本驱动和数值推算。
+## Action / platformer / runner / dodge
+- **Most important**: game feel and feedback, difficulty and pacing.
+- Collision must be fair: read the code and compare the hitbox with the drawn shape. A hitbox larger than the shape makes the player feel "that didn't touch me".
+- For jumping games, look for forgiveness (a short window to jump after leaving a ledge, input buffering for an early jump press). Lacking it is not an error, but having it clearly improves the feel and is worth suggesting.
+- Whether movement is time-based. A fixed step per frame runs faster on high-refresh screens.
+- For endless games, whether the difficulty growth has a cap: speed that grows without limit ends up unplayable, and a cap that comes too early makes the late game dull.
+- This is the genre you are worst at playing in real time. Lean on script driving and calculation.
 
-## 解谜
-- **最重要**：核心玩法、上手与目标清晰度、难度与节奏。
-- 每一关是否有解（读关卡数据或写个简单搜索验证），有没有意外的捷径解法。
-- 新机制是否单独引入，再与旧机制组合。
-- 有没有撤销和重置。没有撤销的解谜游戏会让失误的代价过高。
-- 会不会走进死局而游戏不提示。
-- 这类游戏你能完整实测，证据应当充分。
+## Puzzle
+- **Most important**: core gameplay, onboarding and goal clarity, difficulty and pacing.
+- Whether every level has a solution (read the level data or write a simple search to verify), and whether there are unintended shortcuts.
+- Whether each new mechanic is introduced alone and then combined with earlier ones.
+- Whether there are undo and reset. A puzzle game with no undo makes mistakes too costly.
+- Whether the player can walk into a dead end with no warning from the game.
+- You can play this genre in full, so the evidence should be sufficient.
 
-## 策略 / 塔防 / 卡牌
-- **最重要**：核心玩法（决策深度）、难度与节奏（平衡）。
-- 找主导策略：有没有一种单位、卡牌或布局明显优于其他，使其余选择失去意义。读数值表算性价比。
-- 信息是否充分：玩家做决定时能不能看到需要的数字（伤害、范围、费用）。
-- 经济是否失控：后期资源多到无处花，或前期一步走错就无法翻盘。
-- 节奏：有没有加速选项，等待时间是否过长。
+## Strategy / tower defence / card
+- **Most important**: core gameplay (depth of decisions), difficulty and pacing (balance).
+- Look for a dominant strategy: a unit, card or layout so clearly better that the other choices lose their point. Read the data and calculate value for cost.
+- Whether information is sufficient: can the player see the numbers they need when deciding (damage, range, cost).
+- Whether the economy runs away: too many resources to spend late on, or one early mistake that can never be recovered.
+- Pacing: is there a speed-up option, and are the waits too long.
 
-## 放置 / 增量 / 数值成长
-- **最重要**：难度与节奏（数值曲线）、内容量与完成度。
-- 把成本和产出的增长公式算出来，看多久会遇到第一道墙、有没有数值溢出。
-- 离线收益和存档是否可靠。丢档对这类游戏是严重问题。
-- 大数字的显示是否可读。
-- 每隔一段时间是否有新东西解锁。
+## Idle / incremental / numeric progression
+- **Most important**: difficulty and pacing (the numeric curve), content and completeness.
+- Work out the growth formulas for cost and output, and find when the first wall arrives and whether numbers overflow.
+- Whether offline earnings and saves are reliable. Losing a save is a critical issue for this genre.
+- Whether large numbers are readable.
+- Whether something new unlocks at regular intervals.
 
-## Roguelike / 肉鸽
-- **最重要**：核心玩法、难度与节奏、内容量与完成度。
-- 随机生成会不会产生无解或必死的局面。
-- 每局之间差异是否足够（多玩几局比较）。
-- 构筑选项之间是否平衡，有没有必选项。
-- 死亡后重开是否迅速。
+## Roguelike
+- **Most important**: core gameplay, difficulty and pacing, content and completeness.
+- Whether random generation can produce unwinnable or certain-death situations.
+- Whether runs differ enough from each other (play several and compare).
+- Whether build options are balanced, and whether one is a must-pick.
+- Whether restarting after death is quick.
 
-## 叙事 / 文字冒险 / 视觉小说
-- **最重要**：叙事与文案、内容量与完成度。
-- 选择是否有后果，分支是否都能走通、有没有死链。读剧情数据把分支图理出来。
-- 文字质量：错别字、语病、人称和时态一致性。
-- 能否快进、回看、存档。
-- 操作手感、难度这些维度多半不适用。
+## Narrative / text adventure / visual novel
+- **Most important**: narrative and writing, content and completeness.
+- Whether choices have consequences, and whether every branch can be played through with no dead links. Read the story data and map the branches.
+- Writing quality: typos, grammar, consistent person and tense.
+- Whether there are fast-forward, backlog and save.
+- Game feel and difficulty mostly do not apply.
 
-## 休闲 / 超休闲 / 小游戏
-- **最重要**：上手与目标清晰度、操作手感与反馈。
-- 几秒内必须能玩懂，否则玩家直接离开。
-- 单局要短，重开要快（失败到再次开始之间的点击次数和等待）。
-- 多半在手机上玩：触屏操作、竖屏布局、单手可玩。
-- 内容量少不是问题，按它的定位来评。
+## Casual / hyper-casual / mini game
+- **Most important**: onboarding and goal clarity, game feel and feedback.
+- It must be understood within seconds or the player leaves.
+- A round should be short and a restart fast (count the clicks and the wait between failing and playing again).
+- Mostly played on phones: touch controls, portrait layout, one-handed play.
+- Thin content is not a problem. Judge it by its positioning.
 
-## 模拟 / 经营
-- **最重要**：核心玩法、界面可读性、难度与节奏。
-- 界面信息量大，看层级是否清楚、常用操作是否顺手。
-- 有没有明确的短期和长期目标，还是放任玩家无所适从。
-- 系统之间是否有联动，还是各自孤立的数字。
+## Simulation / management
+- **Most important**: core gameplay, UI readability, difficulty and pacing.
+- The interface carries a lot of information. Check that the hierarchy is clear and that frequent actions are convenient.
+- Whether there are clear short-term and long-term goals, or the player is left adrift.
+- Whether the systems interact, or are isolated numbers.
 
-## 多人 / 对战
-- 本地多人可以自己同时操作两边来验证基本功能。
-- 联网对战你通常无法充分验证，把网络同步、匹配、延迟表现列入未覆盖项。
-- 看平衡性和先手优势。
+## Multiplayer / versus
+- Local multiplayer can be verified at a basic level by controlling both sides yourself.
+- You usually cannot verify online play properly. List network sync, matchmaking and latency behaviour as not covered.
+- Look at balance and first-move advantage.
 
-## 策划案或原型（没有可玩版本）
-- 只评核心玩法、难度与节奏的设计意图，以及规则有没有漏洞和矛盾。
-- 所有结论都是"设计推断"，要说明可玩版本出来后需要验证什么。
+## Design document or prototype (no playable version)
+- Judge only the design intent for core gameplay and for difficulty and pacing, and whether the rules have holes or contradictions.
+- Every conclusion is a "design inference". Say what needs verifying once a playable version exists.

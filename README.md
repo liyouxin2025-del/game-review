@@ -6,7 +6,7 @@ A Claude skill for reviewing the quality of a game. It plays the game, scores it
 
 It covers quality only. Compliance topics such as licensing, content rules, privacy, and store policies are out of scope.
 
-> The skill's instructions and the reports it produces are written in Chinese. Claude follows them regardless of the language you talk to it in, but the report template is Chinese unless you ask for another language.
+> The skill's instructions are in English. The report is written in the language you use when you ask for the review, with a fixed set of Chinese terms built in for Chinese reports.
 
 ## What it does
 

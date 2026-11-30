@@ -1,71 +1,71 @@
-# 试玩方法
+# Playtest methods
 
-## 把游戏跑起来
+## Getting the game running
 
-**网页 / H5 游戏**（有 `index.html`，或 `package.json` 里有启动脚本）：
-- 纯静态的，在游戏目录起一个本地服务器：`python -m http.server 8765`（后台运行）。直接用 `file://` 打开常会因为跨域限制加载不了资源，所以要用服务器。
-- 有 `package.json` 的，看 `scripts` 里的 `dev` 或 `start`，先装依赖再启动。
-- 然后用你手头的浏览器工具打开 `http://localhost:8765/`。
+**Web / HTML5 games** (an `index.html`, or a start script in `package.json`):
+- For a purely static game, start a local server in the game directory: `python -m http.server 8765` (in the background). Opening it over `file://` often fails to load assets because of cross-origin limits, so use a server.
+- With a `package.json`, look for `dev` or `start` under `scripts`, install dependencies, then start it.
+- Then open `http://localhost:8765/` with whatever browser tool you have.
 
-用哪个浏览器工具取决于环境里有什么：内置浏览器面板、Chrome 扩展、Playwright 都可以。需要的能力是：打开页面、截图、点击和按键、读控制台、在页面里执行脚本。一个都没有时，改做静态审核，并在报告里写明未实际试玩。
+Which browser tool depends on the environment: a built-in browser pane, a Chrome extension or Playwright all work. You need to open a page, take screenshots, click and press keys, read the console, and run scripts in the page. With none of these, do a static review and state in the report that the game was not actually played.
 
-**其他引擎**（Unity、Godot、Cocos 等）：先找有没有网页版构建（`Build/`、`build/web-mobile/`、导出的 `index.html`）。有就按网页游戏处理。只有桌面版构建且你有桌面操控能力时可以直接运行；都没有就做静态审核。
+**Other engines** (Unity, Godot, Cocos and so on): look for a web build first (`Build/`, `build/web-mobile/`, an exported `index.html`). If there is one, treat it as a web game. If there is only a desktop build and you can control the desktop, run it directly. Otherwise do a static review.
 
-试玩结束后记得停掉你启动的服务器。
+Stop any server you started when you finish.
 
-## 试玩时做什么
+## What to do while playing
 
-### 每一步都留证
-- **截图**：开始画面、正常游玩中、每个发现的问题、结束画面。存到报告同级的 `审核截图/`，文件名说明内容，如 `03-第二关卡死.png`。
-- **控制台**：启动后读一次，每个阶段结束后再读一次。报错原文要抄进报告。
-- **复现步骤**：发现 bug 时立刻写下"做了什么 → 看到什么 → 本该怎样"，然后再做一遍确认能复现。只出现一次、无法复现的也记下来，标明"未能复现"。
+### Keep evidence at every step
+- **Screenshots**: the start screen, normal play, every problem you find, the end screen. Save them in the screenshots folder beside the report, with names that describe the content, such as `03-level-2-soft-lock.png`.
+- **Console**: read it once after launch and again after each phase. Copy the exact error text into the report.
+- **Reproduction steps**: when you find a bug, write down "did what → saw what → should have been what" straight away, then do it again to confirm it reproduces. Record one-off problems too and mark them "could not reproduce".
 
-### 盲玩阶段要记的
-像第一次打开这个游戏的玩家那样，边玩边记：
-- 打开后几秒钟我知道要干什么了？
-- 我是怎么知道操作方式的？（屏幕上写了、猜的、试出来的）
-- 我第一次失败是因为什么？我当时明白原因吗？
-- 界面上有哪些东西我看不懂？
+### What to record during blind play
+Play as someone opening the game for the first time, and note as you go:
+- How many seconds after opening did I know what to do?
+- How did I learn the controls? (written on screen, guessed, found by trying)
+- What caused my first failure? Did I understand why at the time?
+- What on the interface could I not make sense of?
 
-这些记录直接成为"上手与目标清晰度"的证据。
+These notes become the evidence for "onboarding and goal clarity".
 
-### 深入试玩要试的
-- 正常打法能玩多远，在哪里失败。
-- 偷懒打法：只按一个键、站在角落不动、只用最便宜的单位、无脑连点。如果偷懒打法赢得比正常打法还好，这是平衡问题。
-- 尽量到达结局或后期。到不了时，可以用页面脚本读取或修改游戏状态跳到后面去看（见下文），但在报告里注明这部分是跳过去的，不是打过去的。
+### What to try during deep play
+- How far normal play gets, and where it fails.
+- Lazy play: one key only, standing in a corner, only the cheapest unit, mindless clicking. If lazy play does better than normal play, that is a balance problem.
+- Get to the ending or the late game if you can. If you cannot, use a page script to read or change the game state and jump ahead (see below), and note in the report that this part was skipped to and not played through.
 
-### 破坏性测试清单
-- 快速连点开始按钮、连点游戏内的主要操作
-- 同时按相反方向的键；按住不放
-- 在结束画面、暂停画面继续按游戏操作键
-- 游戏进行中改窗口大小；切换到手机尺寸的视口
-- 切到别的标签页停留一会儿再回来（很多游戏回来后会"快进"或瞬间死亡）
-- 游戏进行中刷新页面，看存档和状态
-- 连续重开多局，看状态是否残留（分数没清零、对象叠加、速度越来越快）
-- 把角色往画面边界外推
-- 按住"开始 / 重开"键不放直到失败，看会不会瞬间重开、跳过结算画面
-- 按着方向键时让窗口失去焦点再回来，看按键会不会卡在按下状态
-- 把本地存档（localStorage 等）手动改成非法值或旧格式再加载，看会不会显示 NaN、报错或再也存不进去
+### Destructive test checklist
+- Click the start button rapidly; click the main in-game action rapidly
+- Press opposite direction keys together; hold a key down
+- Keep pressing game keys on the end screen and the pause screen
+- Resize the window during play; switch to a phone-sized viewport
+- Switch to another tab for a while and come back (many games fast-forward or kill the player on return)
+- Refresh the page during play and check the save and the state
+- Restart several rounds in a row and look for leftover state (score not reset, objects stacking, speed rising)
+- Push the character past the edge of the screen
+- Hold the start / restart key down until you fail, and see whether it restarts instantly and skips the result screen
+- Lose window focus while holding a direction key, come back, and see whether the key is stuck down
+- Edit the local save (localStorage and the like) to an invalid value or an old format, then load, and look for NaN, errors, or a save that can never be written again
 
-## 实时类游戏怎么应对
+## Dealing with real-time games
 
-你通过"截图 → 思考 → 操作"来玩，每一步之间有几秒延迟，需要快速反应的游戏你基本玩不好。这是你的限制，不是游戏的问题，不要因为自己玩不过就判定游戏太难。应对办法：
+You play by "screenshot → think → act", with seconds between steps, so you will do badly at games that need fast reactions. That is your limit and not the game's fault. Do not call a game too hard because you could not beat it. What to do:
 
-1. **用页面脚本观察和驱动**。在页面里执行脚本可以读到游戏的内部状态（分数、对象位置、当前速度），也可以直接派发键盘事件。先看看全局作用域里有什么可用的游戏对象。
-2. **写一个简单的自动玩家**。比如"障碍物接近到某距离就跳"的几行脚本，让它替你玩，你来观察游戏随时间的变化。这能验证难度曲线、后期表现和长时间运行的稳定性。
-3. **调慢或跳过**。能改时间流速或直接设置关卡、分数时，用它去看后期内容。
-4. **读数值**。难度曲线最终由代码里的参数决定。把速度、生成间隔等随时间的变化算出来，比凭感觉判断更可靠。
+1. **Observe and drive with page scripts.** A script in the page can read the game's internal state (score, object positions, current speed) and dispatch keyboard events directly. Look first at what game objects are reachable in the global scope.
+2. **Write a simple auto-player.** A few lines such as "jump when an obstacle is within some distance" can play for you while you watch how the game changes over time. This verifies the difficulty curve, late-game behaviour and stability over a long run.
+3. **Slow down or skip.** If you can change the time scale or set the level or score directly, use that to see late content.
+4. **Read the numbers.** The difficulty curve is finally set by parameters in the code. Calculating how speed, spawn interval and so on change over time is more reliable than judging by feel.
 
-**画面不动、游戏不推进时**：浏览器标签页在后台或面板被隐藏时，`requestAnimationFrame` 会被暂停，游戏看起来像卡死了，其实是没在跑。先确认是不是这个原因（定时器还在走、但依赖帧回调的逻辑不走），是的话不要判为游戏的 bug，直接换办法：在页面脚本里循环调用游戏自己的更新函数来推进（如 `for (let i = 0; i < 600; i++) update();`），或者用无头浏览器运行。这样推进的帧数是你控制的，换算成时间时按 60 帧每秒算，并在报告里注明。
+**When the picture does not move and the game does not advance**: when the browser tab is in the background or the pane is hidden, `requestAnimationFrame` is paused. The game looks frozen but is simply not running. Confirm that this is the cause (timers still tick, but logic that depends on frame callbacks does not). If so, do not report it as a bug in the game. Switch method at once: advance the game by calling its own update function in a loop from a page script (for example `for (let i = 0; i < 600; i++) update();`), or run it in a headless browser. You control the number of frames advanced this way; convert to time at 60 frames per second and note this in the report.
 
-**数值类游戏（放置、经营、养成）**：不要靠等。把数值规则照搬成一小段脚本，按一两种典型打法（如"每次都买最划算的"、"只点不买"）模拟到后期，记录关键节点的时间；或者在页面里把游戏的定时回调函数循环调用来加速真实代码。报告里的时间数字只能来自这样的模拟，并写明打法假设。
+**Numbers games (idle, management, progression)**: do not wait in real time. Copy the numeric rules into a short script and simulate one or two typical play styles ("always buy the best value", "click only, buy nothing") into the late game, recording the time of key milestones; or speed up the real code by calling the game's timer callbacks in a loop in the page. Time figures in the report may only come from such a simulation, with the play-style assumptions stated.
 
-凡是用了这些办法得到的结论，在报告里如实说明方式（"通过脚本驱动观察到"、"根据数值推算"）。手感、紧张感、爽快感这些只有真人实时操作才能体会的，写入"待真人确认"。
+For every conclusion reached with these methods, say how in the report ("observed while driven by script", "calculated from the numbers"). Game feel, tension and satisfaction, which only a person playing in real time can experience, go under "needs human confirmation".
 
-## 试玩范围要记录
+## Record the play coverage
 
-报告的信息框需要这些，试玩时随手记：
-- 实际试玩了多久、玩了几局、最远到哪里
-- 哪些内容覆盖了，哪些没覆盖（没玩到的关卡、没试的模式、没测的设备）
-- 用了什么环境（浏览器、视口尺寸）
-- 哪些部分是靠脚本或跳关看到的
+The info box of the report needs these, so note them as you play:
+- How long you actually played, how many rounds, how far you got
+- What was covered and what was not (levels not reached, modes not tried, devices not tested)
+- The environment (browser, viewport size)
+- Which parts you saw through scripts or by skipping

@@ -1,192 +1,192 @@
-# 评分标准
+# Scoring standard
 
-评分分两层。门槛层是能客观检验的东西，只做判定不打分；体验层打 1–5 分。
+Scoring has two layers. The gate layer covers things that can be checked objectively and gets a judgment with no score. The experience layer is scored 1 to 5.
 
-## 目录
-- 门槛层：稳定性、性能、操控与输入、界面可读性与适配
-- 体验层的通用档位
-- 体验层各维度：核心玩法、难度与节奏、上手与目标清晰度、操作手感与反馈、视觉表现、音频、叙事与文案、内容量与完成度
-- 证据充分度
+## Contents
+- Gate layer: stability, performance, controls and input, UI readability and adaptation
+- Shared levels for the experience layer
+- Experience dimensions: core gameplay, difficulty and pacing, onboarding and goal clarity, game feel and feedback, visuals, audio, narrative and writing, content and completeness
+- Evidence level
 
 ---
 
-## 门槛层
+## Gate layer
 
-每项给出四种结果之一：
+Give each item one of four results:
 
-| 结果 | 含义 |
+| Result | Meaning |
 |---|---|
-| 通过 | 没有发现问题 |
-| 需玩家自行绕过 | 有问题，但玩家能靠刷新、换操作方式、调窗口等办法继续玩 |
-| 不通过 | 有问题，且玩家无法绕过，或问题出现在主流程上 |
-| 未检验 | 没有条件检验（如没法实际运行），写明原因 |
+| Pass | No problem found |
+| Player must work around it | There is a problem, but the player can continue by refreshing, using another input method, resizing the window, and so on |
+| Fail | There is a problem and the player cannot work around it, or it sits on the main flow |
+| Not checked | Could not be checked (for example, the game could not be run). Say why |
 
-门槛结果要附"测了什么、在什么环境下、看到了什么"，而不是只写一个结论。
+A gate result needs "what was tested, in what environment, and what was seen" beside it. A bare conclusion is not enough.
 
-原型阶段门槛层照常检查、如实记录，但结果不约束总评档位（原型的总评只回答玩法成不成立）。原型里某个关卡或某段内容摆错了导致走不通，稳定性仍记"不通过"并写明是哪一处内容，同时在依据里说明其余部分能正常走通，避免读的人误以为整个原型跑不起来。
+For a prototype, check the gate layer as usual and record the results truthfully, but they do not constrain the verdict (a prototype's verdict only answers whether the gameplay works). If one level or one piece of content in a prototype is laid out wrongly and cannot be completed, stability is still "fail": name the piece of content, and say in the basis that the rest runs normally, so the reader does not think the whole prototype is broken.
 
-### 稳定性
-检查：能否启动；主流程能否从头走到尾；有没有崩溃、白屏、卡死（画面还在但无法继续）；控制台有没有未捕获的报错；资源是否全部加载成功；存档读档是否正常；重新开始后状态是否干净。
+### Stability
+Check: does it start; can the main flow be played from beginning to end; are there crashes, blank screens or soft locks (the picture is still there but play cannot continue); are there uncaught errors in the console; did every asset load; do saving and loading work; is the state clean after a restart.
 
-- **不通过**：无法启动；主流程走不通；正常游玩中会崩溃或卡死；重开后状态残留导致无法继续。
-- **需玩家自行绕过**：只在非常规操作下崩溃或卡死（如狂按、切后台），刷新后能恢复。
-- **通过**：正常游玩和破坏性测试都没出问题。控制台有不影响游玩的警告不影响通过，但要列为轻微问题。
+- **Fail**: does not start; the main flow cannot be completed; crashes or soft locks in normal play; state left over after a restart makes play impossible.
+- **Player must work around it**: crashes or soft locks only under unusual input (mashing, switching to the background), and a refresh recovers.
+- **Pass**: no problem in normal play or in destructive testing. Console warnings that do not affect play do not block a pass, but list them as minor issues.
 
-### 性能
-检查：加载时长；游玩是否流畅，尤其在画面上对象最多的时候；有没有随游玩时间变长而越来越卡（对象没有回收）；包体大小是否与内容相称。
+### Performance
+Check: load time; whether play is smooth, especially when the most objects are on screen; whether it gets slower the longer you play (objects not released); whether the bundle size fits the content.
 
-帧率要连同"卡不卡顿"一起看：平均帧率高但时不时顿一下，比稳定的低帧率体验更差。不要把加载和菜单画面算进去。
+Look at frame rate together with stutter: a high average with occasional hitches feels worse than a steady lower rate. Leave loading and menu screens out.
 
-- **不通过**：持续卡顿到影响操作；玩一段时间后必然卡死或变得不可玩。
-- **需玩家自行绕过**：特定场景掉帧明显，但能玩下去；加载过久。
-- **通过**：全程流畅。
+- **Fail**: constant stutter that affects control; becomes unplayable or freezes after a while, every time.
+- **Player must work around it**: clear frame drops in particular scenes but play can continue; loading takes too long.
+- **Pass**: smooth throughout.
 
-你通常无法精确测帧率。能做的是：读代码看对象是否回收、循环里有没有明显的浪费；通过页面脚本读取对象数量随时间的变化；长时间运行后观察。没法实测时如实写"代码推断"。
+You usually cannot measure frame rate precisely. What you can do: read the code to see whether objects are released and whether loops waste work; read object counts over time with a page script; observe after a long run. When you cannot measure, say "code inference".
 
-### 操控与输入
-检查：声明的每个操作是否都有效；目标平台的输入方式是否都支持（标称支持手机就要有触屏操作）；输入有没有丢失或明显延迟；按键是否与浏览器默认行为冲突（空格和方向键导致页面滚动）；失去焦点后再回来输入是否正常；游戏移动速度是否和帧率挂钩（用每帧固定位移而不是按时间计算，高刷屏上会变快）。
+### Controls and input
+Check: does every stated control work; are all input methods of the target platform supported (a game that claims phone support needs touch controls); is input dropped or clearly delayed; do keys conflict with browser defaults (space and arrow keys scrolling the page); does input work after losing and regaining focus; is movement tied to frame rate (a fixed step per frame, where time-based movement is needed, runs faster on high-refresh screens).
 
-- **不通过**：核心操作失效；目标平台上根本没法操作。
-- **需玩家自行绕过**：个别操作有问题但有替代；需要先点一下画面才能响应键盘。
-- **通过**：所有操作在目标平台上可靠。
+- **Fail**: a core control does not work; the game cannot be controlled at all on the target platform.
+- **Player must work around it**: one control has a problem but there is an alternative; the player must click the game once before the keyboard responds.
+- **Pass**: every control is reliable on the target platform.
 
-### 界面可读性与适配
-检查：文字在目标屏幕上是否看得清（字号、对比度）；重要信息有没有被遮挡或跑到画面外；不同窗口大小和横竖屏下布局是否正常；有没有暂停、重新开始、静音这些基本功能；颜色是否是区分信息的唯一手段。
+### UI readability and adaptation
+Check: is text readable on the target screen (size, contrast); is important information covered or off screen; does the layout hold at different window sizes and orientations; are the basics there (pause, restart, mute); is colour the only way some information is conveyed.
 
-- **不通过**：关键信息看不到或看不清；在目标平台的常见屏幕尺寸下布局坏掉，无法游玩。
-- **需玩家自行绕过**：某些尺寸下布局错乱但调整窗口后正常；缺暂停或重开。
-- **通过**：在目标平台的常见尺寸下都清晰可用。
+- **Fail**: key information cannot be seen or read; the layout breaks at common screen sizes of the target platform and the game cannot be played.
+- **Player must work around it**: the layout breaks at some sizes but is fine after resizing; pause or restart is missing.
+- **Pass**: clear and usable at the common sizes of the target platform.
 
 ---
 
-## 体验层的通用档位
+## Shared levels for the experience layer
 
-所有体验层维度共用这套档位，各维度下面再给具体化的描述。
+Every experience dimension uses these levels. Each dimension then has its own, more specific wording.
 
-| 分 | 名称 | 含义 |
+| Score | Name | Meaning |
 |---|---|---|
-| 5 | 出色 | 这个维度本身就是玩这款游戏的理由。少见，不要轻易给。 |
-| 4 | 良好 | 做得好，有小瑕疵但不影响体验。 |
-| 3 | 合格 | 能用，没有明显问题，也没有亮点。大多数游戏的大多数维度应该落在这里。 |
-| 2 | 有缺陷 | 有明显问题，玩家会注意到并感到不满。 |
-| 1 | 不成立 | 这个维度基本没做成，严重拖累整体。 |
+| 5 | Excellent | This dimension is itself a reason to play the game. Rare; do not give it lightly. |
+| 4 | Good | Done well, with small flaws that do not affect the experience. |
+| 3 | Acceptable | Works, with no clear problem and no highlight. Most dimensions of most games belong here. |
+| 2 | Flawed | Clear problems that players will notice and dislike. |
+| 1 | Does not work | The dimension was basically not achieved and drags the whole game down. |
 
-3 分是"合格"而不是"差"。不要把分数都挤在 4 和 5：如果每个维度都是 4 分，分数就失去了指出"先修哪里"的作用。只打整数。
+3 means "acceptable", not "bad". Do not crowd the scores into 4 and 5: if every dimension is a 4, the scores no longer show what to fix first. Whole numbers only.
 
-不适用的维度记"不适用"，没检验到的记"未检验"，都不打分。
-
----
-
-## 体验层各维度
-
-### 核心玩法
-问的是：玩家反复做的那件事，本身有没有意思。
-
-检查：玩家每一刻在做什么决定，这些决定有没有意义（不同选择导致不同结果）；有没有一种"无脑最优解"让其他选择都失去意义；成功靠的是技巧或判断，还是纯运气或纯重复；玩了几轮之后还有没有新东西可学。
-
-- 5：核心循环让人想"再来一局"，决策有深度，能持续发现新打法。
-- 4：循环成立且有趣，深度有限或后期略重复。
-- 3：循环成立，能玩，但缺少让人记住的地方。
-- 2：有玩法，但决策没意义、存在无脑最优解，或很快变成重复劳动。
-- 1：说不清玩家该做什么，或做了也没有任何反馈和后果。
-
-### 难度与节奏
-问的是：挑战是否和玩家的成长匹配，时间安排是否张弛有度。
-
-检查：开头是否太难劝退或太易无聊；难度是否随进程增长，增长是否平滑；有没有突然的难度墙或无解局面；有没有必胜打法；失败是否让玩家觉得"是我的问题，下次能做得更好"；一局的时长是否合适；有没有长时间无事可做的垃圾时间。
-
-读代码核实数值：把难度相关的参数（速度、生成间隔、血量、得分、花费与产出）随时间或关卡的变化用脚本模拟出来，看有没有失控或封顶过早。报告里出现的具体时间和数量必须来自模拟，不要心算估计；模拟不了就只写定性结论。
-
-- 5：难度曲线精心调校，始终处在"有挑战但能做到"的区间。
-- 4：整体合适，个别阶段偏难或偏易。
-- 3：能玩，但难度基本不变，或增长方式单调。
-- 2：明显失衡：存在难度墙、必胜打法、无解局面，或大段垃圾时间。
-- 1：难度使游戏不可玩（不可能赢或不可能输）。
-
-### 上手与目标清晰度
-问的是：新玩家不看外部说明，能不能弄懂要做什么、怎么做。
-
-检查：开始后几秒内玩家是否知道目标；操作方式有没有告诉玩家；规则是通过游玩自然学会的，还是需要读大段文字，还是根本没讲；第一次失败时玩家知不知道为什么失败；界面上的数字和图标是否不言自明。
-
-这个维度只在盲玩阶段才能真实评估，记下你自己当时的困惑。
-
-- 5：不需要任何文字说明，玩着就学会了，且每个新机制都有恰当的引入。
-- 4：很快能上手，个别规则需要试错才明白。
-- 3：有说明且够用，但靠的是读文字而不是引导。
-- 2：缺少关键信息，玩家需要猜操作或猜目标。
-- 1：完全不知道该干什么。
-
-### 操作手感与反馈
-问的是：玩家的每个动作，游戏有没有清楚、及时、让人满意地回应。
-
-检查：输入后角色或界面是否立即响应；得分、受伤、死亡、升级这些事件有没有明确的视觉或声音反馈；玩家能不能随时看清当前状态（血量、分数、冷却）；碰撞判定和看到的画面是否一致；关键时刻有没有强调（震屏、停顿、粒子、音效）。
-
-手感的好坏你很难通过截图和点击真实体验。能确认的是"有没有反馈"和"判定是否合理"（读代码看碰撞盒与图形是否匹配）。"手感好不好"归入待真人确认。
-
-- 5：每个动作都有恰到好处的回应，操作本身就有乐趣。
-- 4：反馈完整清晰，缺少一些强调。
-- 3：基本反馈都有，但平淡。
-- 2：重要事件缺少反馈，或判定与画面不符让人觉得冤枉。
-- 1：操作后不知道发生了什么。
-
-### 视觉表现
-问的是：画面是否统一、清楚、符合游戏想要的气质。评的是完成质量，不是制作规模：简单的几何图形只要统一且清晰就可以得高分。
-
-检查：美术风格是否统一；游戏对象之间、对象与背景之间是否容易区分；动画是否流畅；有没有占位素材、拉伸变形、错位。
-
-原型阶段记"不适用"。
-
-- 5：风格鲜明统一，画面本身有吸引力。
-- 4：统一、清楚、干净。
-- 3：能看，没有明显问题，也没有风格。
-- 2：风格混乱、对象难以分辨，或有明显的占位素材和错位。
-- 1：画面妨碍游玩。
-
-### 音频
-问的是：声音是否支持了游戏体验。
-
-检查：有没有音效和音乐；音效是否与事件对应；音量是否平衡；能否静音；音乐循环是否自然。
-
-你听不到声音。能确认的只有"代码里有没有音频、哪些事件触发了音效"，质量归入待真人确认。游戏没有任何音频时：原型阶段记"不适用"；完整版阶段这是一个问题，打 1 或 2 分。
-
-- 5：音效和音乐显著增强了体验。
-- 4：音效完整，音乐合适。
-- 3：有基本音效。
-- 2：音效缺失较多，或有刺耳、不匹配的声音。
-- 1：完整版游戏没有任何声音。
-
-### 叙事与文案
-问的是：文字内容是否清楚、正确、符合游戏气质。
-
-检查：有剧情的游戏看故事是否完整、角色是否立得住、文字与玩法是否结合；所有游戏都看界面文字有没有错别字、语病、中英混杂、没翻译的文本、占位文字。
-
-没有剧情且界面文字极少的游戏，这个维度只评文案的正确性；连文案都几乎没有就记"不适用"。
-
-- 5：文字本身就是亮点。
-- 4：通顺、准确、有风格。
-- 3：正确，够用。
-- 2：有错别字、语病或占位文字。
-- 1：文字错误多到影响理解。
-
-### 内容量与完成度
-问的是：这是不是一个完整的游戏，内容够不够撑起它想提供的体验。
-
-检查：有没有开始、过程、结束的完整结构；有没有胜利或结局，还是只能一直玩到失败；内容量与游戏定位是否相称；有没有明显没做完的部分（点了没反应的按钮、空的菜单）；有没有让人重玩的理由（最高分、不同关卡、解锁内容）。
-
-原型阶段记"不适用"。
-
-- 5：内容充实，完成度高，有重玩价值。
-- 4：结构完整，内容与定位相称。
-- 3：结构完整，内容偏少。
-- 2：缺少结局、最高分等基本结构，或有明显的未完成部分。
-- 1：只是一个片段，不构成完整游戏。
+A dimension that does not apply is recorded as "not applicable", and one you did not check as "not checked". Neither gets a score.
 
 ---
 
-## 证据充分度
+## Experience dimensions
 
-每个维度的判定或分数旁边标一个：
+### Core gameplay
+The question: is the thing the player does over and over interesting in itself?
 
-- **充分**：亲自试玩覆盖了这个维度涉及的主要内容，并有代码核实。
-- **部分**：只覆盖了一部分（如只玩到前期），或只有代码推断没有实测。
-- **不足**：证据太少，此时不要打分，记"未检验"。
+Check: what decisions the player makes moment to moment, and whether they matter (different choices lead to different results); whether one "no-brainer" option makes every other choice pointless; whether success comes from skill or judgment, or from pure luck or pure repetition; whether there is still something new to learn after a few rounds.
+
+- 5: the core loop makes you want one more round, decisions have depth, and new approaches keep turning up.
+- 4: the loop works and is fun; depth is limited or the late game is a little repetitive.
+- 3: the loop works and is playable but has nothing memorable.
+- 2: there is gameplay, but decisions do not matter, a no-brainer option exists, or it quickly becomes repetitive labour.
+- 1: it is unclear what the player should do, or doing it has no feedback and no consequence.
+
+### Difficulty and pacing
+The question: does the challenge match the player's growth, and does the time have a good rhythm of tension and rest?
+
+Check: is the start too hard and off-putting or too easy and dull; does difficulty rise with progress, and smoothly; are there sudden walls or unwinnable situations; is there a strategy that always wins; does failure feel like "my mistake, I can do better next time"; is a round the right length; are there long stretches with nothing to do.
+
+Confirm the numbers in the code: simulate with a script how the difficulty parameters (speed, spawn interval, health, score, cost and output) change over time or by level, and look for runaway growth or an early cap. Specific times and amounts in the report must come from a simulation and never from mental arithmetic. If you cannot simulate, give a qualitative conclusion only.
+
+- 5: the curve is carefully tuned and always stays in the "challenging but achievable" range.
+- 4: right overall; some stages are a little hard or easy.
+- 3: playable, but difficulty barely changes or rises in a monotonous way.
+- 2: clearly unbalanced: a wall, a strategy that always wins, unwinnable situations, or long dead time.
+- 1: the difficulty makes the game unplayable (it cannot be won, or it cannot be lost).
+
+### Onboarding and goal clarity
+The question: can a new player work out what to do and how, without outside instructions?
+
+Check: does the player know the goal within seconds of starting; is the player told the controls; are the rules learned naturally through play, through a wall of text, or not taught at all; does the player know why they failed the first time; do the numbers and icons on screen explain themselves.
+
+This dimension can only be judged for real during blind play. Write down your own confusion as it happens.
+
+- 5: no text needed; you learn by playing, and every new mechanic is introduced well.
+- 4: quick to pick up; a few rules take trial and error.
+- 3: instructions exist and are enough, but you learn by reading and not by being guided.
+- 2: key information is missing; the player has to guess the controls or the goal.
+- 1: no idea what to do.
+
+### Game feel and feedback
+The question: does the game answer each of the player's actions clearly, promptly and satisfyingly?
+
+Check: does the character or interface respond at once to input; do events such as scoring, taking damage, dying and levelling up have clear visual or audio feedback; can the player always see the current state (health, score, cooldowns); does collision match what is drawn; are key moments emphasised (screen shake, hit pause, particles, sound).
+
+You can hardly experience game feel through screenshots and clicks. What you can confirm is whether feedback exists and whether collision is reasonable (read the code and compare the hitbox with the drawn shape). Whether it feels good goes under "needs human confirmation".
+
+- 5: every action gets a response that is just right, and controlling the game is fun in itself.
+- 4: feedback is complete and clear but lacks some emphasis.
+- 3: the basic feedback is there but flat.
+- 2: important events have no feedback, or collision does not match the picture and feels unfair.
+- 1: after acting, you do not know what happened.
+
+### Visuals
+The question: is the picture consistent, clear, and in keeping with the mood the game wants? Judge the quality of execution and not the scale of production: simple geometric shapes can score high if they are consistent and clear.
+
+Check: is the art style consistent; are game objects easy to tell apart from each other and from the background; are animations smooth; is there placeholder art, stretching or misalignment.
+
+For a prototype, record "not applicable".
+
+- 5: a distinct, consistent style; the picture is attractive in itself.
+- 4: consistent, clear and clean.
+- 3: fine to look at, with no clear problem and no style.
+- 2: mixed styles, objects hard to tell apart, or obvious placeholder art and misalignment.
+- 1: the picture gets in the way of play.
+
+### Audio
+The question: does sound support the experience?
+
+Check: are there sound effects and music; do the effects match the events; is the volume balanced; can it be muted; does the music loop naturally.
+
+You cannot hear. All you can confirm is whether the code has audio and which events trigger sound. Quality goes under "needs human confirmation". When a game has no audio at all: for a prototype, record "not applicable"; for a full version it is an issue, and the score is 1 or 2.
+
+- 5: sound effects and music clearly improve the experience.
+- 4: complete effects and fitting music.
+- 3: basic sound effects.
+- 2: many effects missing, or harsh or mismatched sounds.
+- 1: a full version with no sound at all.
+
+### Narrative and writing
+The question: is the text clear, correct and in keeping with the game's mood?
+
+Check: for games with a story, whether the story is complete, the characters hold up, and the text ties in with the gameplay; for every game, whether interface text has typos, grammar errors, mixed languages, untranslated strings or placeholder text.
+
+For a game with no story and very little interface text, judge only whether the text is correct. With almost no text at all, record "not applicable".
+
+- 5: the writing is a highlight in itself.
+- 4: fluent, accurate, with style.
+- 3: correct and sufficient.
+- 2: typos, grammar errors or placeholder text.
+- 1: so many errors that the text is hard to understand.
+
+### Content and completeness
+The question: is this a complete game, and is there enough content to carry the experience it wants to give?
+
+Check: is there a full structure of start, middle and end; is there a win or an ending, or can you only play until you fail; does the amount of content fit the game's positioning; are there clearly unfinished parts (buttons that do nothing, empty menus); is there a reason to replay (high score, different levels, unlocks).
+
+For a prototype, record "not applicable".
+
+- 5: rich content, high completeness, replay value.
+- 4: complete structure, content that fits the positioning.
+- 3: complete structure, thin content.
+- 2: basic structure such as an ending or a high score is missing, or there are clearly unfinished parts.
+- 1: only a fragment, not a complete game.
+
+---
+
+## Evidence level
+
+Mark one beside each judgment or score:
+
+- **Sufficient**: you played the main content this dimension concerns, and confirmed it in the code.
+- **Partial**: you covered only part (for example, only the early game), or you have code inference with no play.
+- **Insufficient**: too little evidence. Give no score and record "not checked".

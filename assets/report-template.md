@@ -1,79 +1,101 @@
-# 《游戏名》质量审核报告
+# Quality review: <game name>
 
-| 项目 | 内容 |
+| Item | Details |
 |---|---|
-| 审核日期 | YYYY-MM-DD |
-| 被审版本 | 版本号、提交号或文件修改日期 |
-| 类型与阶段 | 如：无尽跑酷，完整版 |
-| 目标平台 | 如：桌面浏览器 |
-| 审核方式 | 实际试玩 + 代码核实 / 仅静态审核（写明原因） |
-| 试玩环境与范围 | 浏览器、视口尺寸；时长、局数、最远进度；哪些是脚本驱动或跳关看到的 |
-| 未覆盖 | 没玩到或没法验证的内容 |
+| Review date | YYYY-MM-DD |
+| Version reviewed | Version number, commit, or file modification date |
+| Genre and stage | For example: endless runner, full version |
+| Target platform | For example: desktop browser |
+| Review method | Played + code check / static review only (say why) |
+| Play environment and coverage | Browser, viewport size; time played, number of runs, furthest progress; which parts were script-driven or reached by skipping |
+| Not covered | Content not played or not verifiable |
 
-## 总评：（按阶段选一档）
+## Verdict: (pick one for the stage)
 
-完整版用：可以发布 / 打磨后发布 / 需要返工。
-原型用：玩法成立，可以继续做 / 玩法成立，但要先补上缺的部分 / 玩法不成立，需要重新设计。
+Full version: Ready to ship / Ship after polish / Needs rework.
+Prototype: Gameplay works, keep building / Gameplay works, but fill the gaps first / Gameplay does not work, redesign needed.
 
-第一句正面回答用户问的问题。再用一两句话说明：这款游戏想做什么，做成了没有，现在最大的问题是什么。所有严重问题都要在这里点到（用编号引用，不展开）。
+The first sentence answers the question the user asked. Then one or two sentences on what the game is trying to do, whether it did it, and the biggest problem now. Mention every critical issue here by number, without expanding it.
 
-## 最该先改的事
+## Fix these first
 
-三到五条，按先后顺序。每条一句话：改什么、为什么排在这里，并引用问题编号。
+Three to five items in order. One sentence each: what to change and why it sits at this position, with the issue number.
 
 1. 
 
-## 门槛检查
+## Gate checks
 
-| 项目 | 结果 | 依据 | 证据充分度 |
+| Item | Result | Basis | Evidence |
 |---|---|---|---|
-| 稳定性 | 通过 / 需玩家自行绕过 / 不通过 / 未检验 | 测了什么、看到了什么 | 充分 / 部分 |
-| 性能 | | | |
-| 操控与输入 | | | |
-| 界面可读性与适配 | | | |
+| Stability | Pass / Player must work around it / Fail / Not checked | What was tested and what was seen | Sufficient / Partial |
+| Performance | | | |
+| Controls and input | | | |
+| UI readability and adaptation | | | |
 
-## 体验评分
+## Experience scores
 
-| 维度 | 分数 | 一句话理由 | 证据充分度 |
+| Dimension | Score | Reason in one sentence | Evidence |
 |---|---|---|---|
-| 核心玩法 | 1–5 / 不适用 / 未检验 | | 充分 / 部分 |
-| 难度与节奏 | | | |
-| 上手与目标清晰度 | | | |
-| 操作手感与反馈 | | | |
-| 视觉表现 | | | |
-| 音频 | | | |
-| 叙事与文案 | | | |
-| 内容量与完成度 | | | |
+| Core gameplay | 1-5 / Not applicable / Not checked | | Sufficient / Partial |
+| Difficulty and pacing | | | |
+| Onboarding and goal clarity | | | |
+| Game feel and feedback | | | |
+| Visuals | | | |
+| Audio | | | |
+| Narrative and writing | | | |
+| Content and completeness | | | |
 
-分数含义：5 出色，4 良好，3 合格，2 有缺陷，1 不成立。总评是单独做出的判断，不是这些分数的平均。
+Scale: 5 excellent, 4 good, 3 acceptable, 2 flawed, 1 does not work. The verdict is a separate judgment, not the average of these scores.
 
-## 亮点
+## Strengths
 
-改版时要保住的东西。两到四条，每条一句话说明好在哪里。
+Things to keep when revising. Two to four items, one sentence each on what is good about it.
 
 - 
 
-## 问题清单
+## Issues
 
-按严重程度排序。严重和重要问题逐条展开，轻微问题合并进后面的表。
+Ordered by severity. Expand critical and major issues one by one; merge minor issues into the table that follows.
 
-### P1 问题标题
-- **级别 / 维度 / 来源**：严重 或 重要 / 所属维度 / 实测、代码推断 或 待真人确认
-- **现象**：玩家会遇到什么
-- **证据**：复现步骤、截图路径、报错原文、`文件:行号`；带数字的结论写明是怎么算出来的
-- **改进建议**：具体怎么改
+### P1 Issue title
+- **Level / Dimension / Source**: Critical or Major / the dimension / Played, Code inference, or Needs human confirmation
+- **What the player sees**: 
+- **Evidence**: reproduction steps, screenshot path, exact error text, `file:line`; for conclusions with numbers, how they were calculated
+- **Suggested fix**: what to change, specifically
 
-### P2 问题标题
-（同上）
+### P2 Issue title
+(same as above)
 
-### 轻微问题
+### Minor issues
 
-| 编号 | 问题 | 维度 | 来源 | 证据 | 建议 |
+| No. | Issue | Dimension | Source | Evidence | Fix |
 |---|---|---|---|---|---|
-| P7 | | | | `文件:行号` 或复现步骤 | |
+| P7 | | | | `file:line` or reproduction steps | |
 
-## 待真人确认
+## Needs human confirmation
 
-你判断不了、需要真人试玩来确认的事项。每条一两句：你观察到了什么、想请人确认什么。
+Things you cannot judge and a person must confirm by playing. One or two sentences each: what you observed and what you want confirmed.
 
 - 
+
+<!-- Everything below is guidance for the reviewer. Do not copy it into the report. -->
+
+## Fixed terms in Chinese
+
+Use these when the report is in Chinese, so that reports stay consistent with each other.
+
+| English | 中文 |
+|---|---|
+| Ready to ship / Ship after polish / Needs rework | 可以发布 / 打磨后发布 / 需要返工 |
+| Gameplay works, keep building | 玩法成立，可以继续做 |
+| Gameplay works, but fill the gaps first | 玩法成立，但要先补上缺的部分 |
+| Gameplay does not work, redesign needed | 玩法不成立，需要重新设计 |
+| Pass / Player must work around it / Fail / Not checked | 通过 / 需玩家自行绕过 / 不通过 / 未检验 |
+| Played / Code inference / Needs human confirmation | 实测 / 代码推断 / 待真人确认 |
+| Critical / Major / Minor | 严重 / 重要 / 轻微 |
+| Sufficient / Partial | 充分 / 部分 |
+| Not applicable | 不适用 |
+| Section titles: Verdict, Fix these first, Gate checks, Experience scores, Strengths, Issues, Minor issues, Needs human confirmation | 总评、最该先改的事、门槛检查、体验评分、亮点、问题清单、轻微问题、待真人确认 |
+| Dimensions: Stability, Performance, Controls and input, UI readability and adaptation | 稳定性、性能、操控与输入、界面可读性与适配 |
+| Core gameplay, Difficulty and pacing, Onboarding and goal clarity, Game feel and feedback | 核心玩法、难度与节奏、上手与目标清晰度、操作手感与反馈 |
+| Visuals, Audio, Narrative and writing, Content and completeness | 视觉表现、音频、叙事与文案、内容量与完成度 |
